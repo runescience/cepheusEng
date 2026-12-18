@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "name": "darlan",
+    "race": "Human",
+    "age": "22",
+    "gender": "",
+    "homeworld": "",
+    "career": "Merchant Marine",
+    "rank": "4th Officer",
+    "terms": "1",
+    "notes": ""
+  },
+  "stats": {
+    "str": "8",
+    "dex": "9",
+    "end": "5",
+    "int": "7",
+    "edu": "5",
+    "soc": "8"
+  },
+  "skills": [
+    {
+      "name": "Steward",
+      "spec": "",
+      "rank": 1
+    },
+    {
+      "name": "Pilot",
+      "spec": "",
+      "rank": 1
+    },
+    {
+      "name": "Engineering",
+      "spec": "",
+      "rank": 1
+    },
+    {
+      "name": "Comms",
+      "spec": "",
+      "rank": 1
+    },
+    {
+      "name": "Jack-of-all-Trades",
+      "spec": "",
+      "rank": 1
+    }
+  ],
+  "inventory": [
+    {
+      "name": "38 revolver",
+      "qty": 1,
+      "mass": 2,
+      "notes": "2d6"
+    }
+  ],
+  "credits": 40000,
+  "noteMain": ""
+}
