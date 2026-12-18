@@ -10,8 +10,13 @@
 
   <header>
     <h1>⚙ Cepheus Engine</h1>
-    <span class="session-info">Character Sheet</span>
+    <nav class="top-nav">
+      <button class="top-nav-btn active" data-page="page-character">Character</button>
+      <button class="top-nav-btn" data-page="page-map">Map</button>
+    </nav>
   </header>
+
+  <div class="page active" id="page-character">
 
   <div class="sheet-wrap">
 
@@ -326,6 +331,44 @@
     </div>
 
   </div><!-- end sheet-wrap -->
+  </div><!-- end page-character -->
+
+  <div class="page" id="page-map">
+    <div class="sheet-wrap">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Subsector Map <span id="hex-active-label" class="hex-active-label"></span></h2>
+          <div class="flex-gap">
+            <button class="btn btn-sm" id="btn-hex-scan">🎲 Roll Scan</button>
+            <button class="btn btn-sm btn-danger" id="btn-hex-clear-all">✕ Clear All</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <p class="text-muted hex-help">Click a hex to select it. Right-click for tag, label, scan and clear.</p>
+          <div class="hex-canvas-wrap"><canvas id="hex-canvas"></canvas></div>
+          <div id="hex-legend" class="hex-legend"></div>
+          <div id="hex-scan-result" class="result-card" style="display:none"></div>
+          <div id="hex-journal" style="display:none">
+            <div class="hex-journal-head">
+              <span id="hex-journal-title"></span>
+              <button class="btn btn-sm" id="hex-journal-close" title="Deselect hex">✕</button>
+            </div>
+            <div id="hex-journal-entries" class="hex-journal-entries"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- end page-map -->
+
+  <!-- ── Hex map context menu and label input ─────────────────────────────── -->
+  <div id="ctx-menu">
+    <div id="ctx-colors"></div>
+    <div class="ctx-sep"></div>
+    <button type="button" id="ctx-scan">🎲 Roll Scan</button>
+    <button type="button" id="ctx-label">✏ Add / Edit Label</button>
+    <button type="button" id="ctx-clear" class="ctx-danger">✕ Clear Hex</button>
+  </div>
+  <input id="hex-label-input" type="text" placeholder="label…" autocomplete="off">
 
   <!-- ── Skill Picker Modal ──────────────────────────────────────────────── -->
   <div id="skill-modal" class="modal-backdrop" style="display:none" onclick="closeSkillPicker(event)">
@@ -344,5 +387,6 @@
   <script src="static/careers.js"></script>
   <script src="static/script.js"></script>
   <script src="static/wizard.js"></script>
+  <script src="static/map.js"></script>
 </body>
 </html>
