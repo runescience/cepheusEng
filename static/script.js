@@ -276,8 +276,8 @@ const SKILL_GROUPS = {
   'Combat':    ['Athletics', 'Battle Dress', 'Gun Combat', 'Heavy Weapons', 'Melee Combat', 'Zero-G'],
   'Spacer':    ['Astrogation', 'Comms', 'Engineering', 'Gunnery', 'Navigation', 'Pilot', 'Sensors', 'Vacc Suit'],
   'Technical': ['Computers', 'Demolitions', 'Electronics', 'Gravitics', 'Medic', 'Sciences'],
-  'Social':    ['Admin', 'Advocate', 'Broker', 'Carousing', 'Diplomat', 'Gambling', 'Investigate', 'Linguistics', 'Streetwise'],
-  'Wilderness':['Animals', 'Recon', 'Survival'],
+  'Social':    ['Admin', 'Advocate', 'Broker', 'Carousing', 'Deception', 'Diplomat', 'Gambling', 'Investigate', 'Linguistics', 'Streetwise'],
+  'Wilderness':['Animals', 'Recon', 'Stealth', 'Survival'],
   'Vehicle':   ['Vehicle'],
   'Other':     ['Jack-of-all-Trades', 'Leadership', 'Medicine', 'Prospecting', 'Steward', 'Tactics'],
 };

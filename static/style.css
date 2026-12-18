@@ -678,3 +678,39 @@ input[type="radio"] { accent-color: var(--red); cursor: pointer; }
 .wiz-log-fail    { color: var(--red); background: #fdf0f0; }
 .wiz-log-warn    { color: #92400e; background: #fef3c7; }
 .wiz-log-skill   { color: #1e40af; background: #eff6ff; }
+
+/* ── Wizard finalize bar ─────────────────────────────────────────────────────*/
+.wiz-finalize-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #f0fdf0;
+  border: 1px solid #86efac;
+  border-left: 3px solid #2d7a2d;
+  border-radius: 3px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.btn-finalize {
+  background: #2d7a2d;
+  color: #f5edd6;
+  border-color: #1a4d1a;
+  font-weight: bold;
+}
+
+.btn-finalize:hover { background: #1a5c1a; }
+
+.wiz-summary-total {
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+  padding-top: 4px;
+  font-weight: bold;
+}
+
+.wiz-summary-total strong {
+  color: var(--gold) !important;
+  font-size: 0.9rem;
+}

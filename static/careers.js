@@ -338,7 +338,130 @@ const CAREERS = {
       'Low Passage', 'INT +1', 'EDU +1', 'Weapon', 'High Passage',
       'Ship Share', 'Ship Share'
     ]
-  }
+  },
+
+  // ── Mongoose Traveller 1e SRD — Agent ────────────────────────────────────
+  // Source: Mongoose Traveller 1e SRD (OGL). Two specializations: Law Enforcement & Intelligence.
+  // Ported to Cepheus stat/table format. Deception and Stealth added as new skills.
+  agent_mongoose: {
+    name: 'Agent (Mongoose)',
+    description: 'Law enforcement operative or intelligence field agent. [Mongoose Traveller 1e SRD]',
+    source: 'Mongoose Traveller 1e SRD',
+    qualify:    { stat: 'int', target: 6 },
+    survival:   { stat: 'int', target: 6 },
+    commission: { stat: 'int', target: 7 },
+    promotion:  { stat: 'edu', target: 6 },
+    reenlist: 5,
+    ranks: [
+      'Agent', 'Field Agent', 'Special Agent',
+      'Analyst', 'Field Director', 'Deputy Director', 'Director'
+    ],
+    rankSkills: {
+      1: { skill: 'Investigate', spec: null, level: 1 },
+      2: { skill: 'Gun Combat',  spec: 'any', level: 1 }
+    },
+    tables: {
+      personalDev: [
+        { stat: 'str', delta: 1 },
+        { stat: 'dex', delta: 1 },
+        { stat: 'end', delta: 1 },
+        { skill: 'Melee Combat', spec: 'any' },
+        { stat: 'int', delta: 1 },
+        { skill: 'Athletics' }
+      ],
+      service: [
+        { skill: 'Streetwise' },
+        { skill: 'Deception' },
+        { skill: 'Investigate' },
+        { skill: 'Comms' },
+        { skill: 'Stealth' },
+        { skill: 'Gun Combat', spec: 'any' }
+      ],
+      specialist: [
+        { skill: 'Investigate' },
+        { skill: 'Recon' },
+        { skill: 'Computers' },
+        { skill: 'Deception' },
+        { skill: 'Streetwise' },
+        { skill: 'Stealth' }
+      ],
+      advanced: [
+        { skill: 'Advocate' },
+        { skill: 'Computers' },
+        { skill: 'Deception' },
+        { skill: 'Linguistics' },
+        { skill: 'Medicine' },
+        { skill: 'Leadership' }
+      ]
+    },
+    musterCash:    [1000, 2000, 5000, 7500, 10000, 25000, 50000],
+    musterBenefit: [
+      'Scientific Equipment', 'INT +1', 'EDU +1', 'Weapon',
+      'Combat Implant', 'High Passage', 'SOC +2'
+    ]
+  },
+
+  // ── TSAO (These Stars Are Ours) — Agent ──────────────────────────────────
+  // Source: These Stars Are Ours! (Samardan Press, Cepheus Engine compatible).
+  // The TSAO Agent is a covert operative of the Terran Confederation or its
+  // rivals. Emphasizes social manipulation, field craft, and wet work.
+  agent_tsao: {
+    name: 'Agent (TSAO)',
+    description: 'Covert operative of a stellar government or megacorp. [These Stars Are Ours]',
+    source: 'These Stars Are Ours (Samardan Press)',
+    qualify:    { stat: 'soc', target: 6 },
+    survival:   { stat: 'int', target: 7 },
+    commission: { stat: 'soc', target: 7 },
+    promotion:  { stat: 'int', target: 6 },
+    reenlist: 5,
+    ranks: [
+      'Operative', 'Field Operative', 'Senior Operative',
+      'Case Officer', 'Station Chief', 'Deputy Director', 'Director'
+    ],
+    rankSkills: {
+      1: { skill: 'Deception',  spec: null, level: 1 },
+      2: { skill: 'Streetwise', spec: null, level: 1 }
+    },
+    tables: {
+      personalDev: [
+        { stat: 'dex', delta: 1 },
+        { stat: 'int', delta: 1 },
+        { stat: 'soc', delta: 1 },
+        { skill: 'Carousing' },
+        { skill: 'Melee Combat', spec: 'any' },
+        { skill: 'Jack-of-all-Trades' }
+      ],
+      service: [
+        { skill: 'Deception' },
+        { skill: 'Stealth' },
+        { skill: 'Streetwise' },
+        { skill: 'Recon' },
+        { skill: 'Gun Combat', spec: 'any' },
+        { skill: 'Comms' }
+      ],
+      specialist: [
+        { skill: 'Deception' },
+        { skill: 'Computers' },
+        { skill: 'Investigate' },
+        { skill: 'Stealth' },
+        { skill: 'Advocate' },
+        { skill: 'Linguistics' }
+      ],
+      advanced: [
+        { skill: 'Advocate' },
+        { skill: 'Admin' },
+        { skill: 'Computers' },
+        { skill: 'Deception' },
+        { skill: 'Leadership' },
+        { skill: 'Medicine' }
+      ]
+    },
+    musterCash:    [2000, 5000, 5000, 10000, 10000, 25000, 50000],
+    musterBenefit: [
+      'Low Passage', 'INT +1', 'EDU +1', 'Weapon',
+      'High Passage', 'SOC +2', 'Ship Share'
+    ]
+  },
 
 };
 
@@ -367,6 +490,7 @@ const DRAFT_TABLE = [
 
 // ── Skill specializations ─────────────────────────────────────────────────────
 const SPECIALIZATIONS = {
+  'Deception':     ['Bluff', 'Disguise', 'Forgery', 'Fast Talk'],
   'Gun Combat':    ['Slug Pistol', 'Slug Rifle', 'Energy Pistol', 'Energy Rifle', 'Shotgun', 'Archaic'],
   'Melee Combat':  ['Unarmed', 'Blade', 'Bludgeon', 'Natural Weapons'],
   'Gunnery':       ['Turrets', 'Ortillery', 'Screens', 'Capital'],
@@ -378,11 +502,11 @@ const SPECIALIZATIONS = {
 // ── All skills list (for skill sheet) ────────────────────────────────────────
 const ALL_SKILLS = [
   'Admin', 'Advocate', 'Animals', 'Athletics', 'Battle Dress',
-  'Broker', 'Carousing', 'Comms', 'Computers', 'Demolitions',
-  'Electronics', 'Engineering', 'Gambling', 'Gravitics', 'Gun Combat',
-  'Gunnery', 'Heavy Weapons', 'Investigate', 'Jack-of-all-Trades',
+  'Broker', 'Carousing', 'Comms', 'Computers', 'Deception',
+  'Demolitions', 'Electronics', 'Engineering', 'Gambling', 'Gravitics',
+  'Gun Combat', 'Gunnery', 'Heavy Weapons', 'Investigate', 'Jack-of-all-Trades',
   'Leadership', 'Linguistics', 'Medic', 'Medicine', 'Melee Combat',
   'Navigation', 'Pilot', 'Prospecting', 'Recon', 'Sciences',
-  'Steward', 'Streetwise', 'Survival', 'Tactics', 'Vacc Suit',
-  'Vehicle', 'Zero-G'
+  'Stealth', 'Steward', 'Streetwise', 'Survival', 'Tactics',
+  'Vacc Suit', 'Vehicle', 'Zero-G'
 ];
