@@ -549,29 +549,36 @@ function wizShowFinalize() {
   wizGlobal.finalized = true;
   document.getElementById('char-terms').value = wizGlobal.totalTerms;
 
-  const historyRows = wizGlobal.careerHistory.map(c =>
-    `<div class="wiz-summary-row"><span>${c.name}</span><strong>${c.terms} term${c.terms !== 1 ? 's' : ''} · ${c.rank}</strong></div>`
-  ).join('');
+  // Hide the wizard panel, show career summary panel
+  document.getElementById('career-wizard-panel').style.display = 'none';
+  document.getElementById('career-summary-panel').style.display = '';
 
-  const benefitList = wizGlobal.allBenefits.length
-    ? wizGlobal.allBenefits.join(', ')
-    : 'None';
+  // Populate career history table
+  const tbody = document.getElementById('career-history-body');
+  tbody.innerHTML = '';
+  wizGlobal.careerHistory.forEach(c => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${c.name}</td><td>${c.terms}</td><td>${c.rank}</td>`;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('career-total-terms').textContent   = wizGlobal.totalTerms + ' terms';
+  document.getElementById('career-total-credits').textContent = 'Cr ' + wizGlobal.totalCredits.toLocaleString();
 
-  document.getElementById('wiz-done-content').innerHTML = `
-    <div class="wiz-card wiz-card-success">
-      <div class="wiz-card-title">★ Character Generation Complete</div>
-      <div class="wiz-summary">
-        ${historyRows}
-        <div class="wiz-summary-row wiz-summary-total"><span>Total Terms</span><strong>${wizGlobal.totalTerms}</strong></div>
-        <div class="wiz-summary-row wiz-summary-total"><span>Total Credits</span><strong>Cr${wizGlobal.totalCredits.toLocaleString()}</strong></div>
-        <div class="wiz-summary-row"><span>Benefits</span><strong>${benefitList}</strong></div>
-      </div>
-      <p class="text-muted" style="margin-top:10px;">All stats, skills, rank and credits applied to sheet. Proceed to inventory.</p>
-      <div class="wiz-btn-row" style="margin-top:10px;">
-        <button class="btn btn-danger" onclick="wizFullReset()">↺ Start Over</button>
-      </div>
-    </div>
-  `;
-  wizShowStep('done');
+  // Populate benefits table
+  const btbody = document.getElementById('benefits-body');
+  btbody.innerHTML = '';
+  if (wizGlobal.allBenefits.length === 0) {
+    btbody.innerHTML = '<tr><td colspan="2" style="color:var(--muted);font-style:italic;">None</td></tr>';
+  } else {
+    wizGlobal.allBenefits.forEach((b, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${i + 1}</td><td>${b}</td>`;
+      btbody.appendChild(tr);
+    });
+  }
+
+  // Set credits on inventory panel
+  setCredits(wizGlobal.totalCredits);
+
   wizLog(`★ Finalized. ${wizGlobal.totalTerms} terms, Cr${wizGlobal.totalCredits.toLocaleString()}.`, 'success');
 }

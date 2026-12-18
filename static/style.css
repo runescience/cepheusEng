@@ -714,3 +714,113 @@ input[type="radio"] { accent-color: var(--red); cursor: pointer; }
   color: var(--gold) !important;
   font-size: 0.9rem;
 }
+
+/* ── Sheet tables (skills, career history, benefits, inventory) ──────────────*/
+.sheet-section-label {
+  font-size: 0.65rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--red);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 3px;
+  margin-bottom: 8px;
+}
+
+.sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.sheet-table th {
+  background: var(--parchment-dark);
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  text-align: left;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.sheet-table td {
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  vertical-align: middle;
+  color: var(--ink);
+}
+
+.sheet-table tbody tr:nth-child(even) td {
+  background: var(--parchment-dark);
+}
+
+.sheet-table tbody tr:hover td {
+  background: #ede0bc;
+}
+
+.sheet-table tfoot td {
+  background: var(--parchment-dark);
+  font-weight: bold;
+  border-top: 2px solid var(--border);
+}
+
+.sheet-table-total td {
+  color: var(--gold);
+  font-weight: bold;
+}
+
+/* inline editable inputs inside tables */
+.sheet-input {
+  font-family: Georgia, serif;
+  font-size: 0.78rem;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1px dotted var(--border);
+  width: 100%;
+  padding: 1px 2px;
+  outline: none;
+}
+
+.sheet-input:focus {
+  background: #fffbe8;
+  border-bottom-color: var(--gold);
+}
+
+.sheet-input-sm { width: 52px; }
+
+/* skill table overrides */
+.skill-row-name { font-weight: bold; }
+.skill-row-spec { color: var(--ink-light); font-style: italic; font-size: 0.72rem; }
+
+/* ── Inventory ───────────────────────────────────────────────────────────────*/
+.inv-credits {
+  font-family: monospace;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--gold);
+  background: var(--parchment-dark);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 2px 8px;
+}
+
+.inv-totals {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+.inv-totals strong { color: var(--ink); }
+
+/* ── Notes area ──────────────────────────────────────────────────────────────*/
+.notes-area {
+  min-height: 120px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  resize: vertical;
+}

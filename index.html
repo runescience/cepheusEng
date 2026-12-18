@@ -251,16 +251,77 @@
       </div>
     </div>
 
-    <!-- ── DIV 4: Skills ───────────────────────────────────────────────── -->
+    <!-- ── DIV 4: Career History & Benefits ───────────────────────────── -->
+    <div class="panel" id="career-summary-panel" style="display:none">
+      <div class="panel-header"><h2>Career History &amp; Benefits</h2></div>
+      <div class="panel-body">
+
+        <div class="sheet-section-label">Career History</div>
+        <table class="sheet-table" id="career-history-table">
+          <thead><tr><th>Career</th><th>Terms</th><th>Final Rank</th></tr></thead>
+          <tbody id="career-history-body"></tbody>
+          <tfoot>
+            <tr class="sheet-table-total">
+              <td>Total</td>
+              <td id="career-total-terms">—</td>
+              <td id="career-total-credits">—</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="sheet-section-label" style="margin-top:14px;">Muster Out Benefits</div>
+        <table class="sheet-table" id="benefits-table">
+          <thead><tr><th>#</th><th>Benefit</th></tr></thead>
+          <tbody id="benefits-body"></tbody>
+        </table>
+
+      </div>
+    </div>
+
+    <!-- ── DIV 5: Skills ───────────────────────────────────────────────── -->
     <div class="panel">
       <div class="panel-header">
         <h2>Skills</h2>
         <button class="btn btn-sm" onclick="openSkillPicker()">+ Add Skill</button>
       </div>
       <div class="panel-body">
-        <div id="skill-list" class="skill-list">
-          <p class="skill-empty text-muted">No skills yet. Click + Add Skill to begin.</p>
+        <table class="sheet-table" id="skills-table">
+          <thead><tr><th>Skill</th><th>Specialization</th><th style="text-align:center">Rank</th><th style="text-align:center">DM</th><th></th></tr></thead>
+          <tbody id="skill-list"></tbody>
+        </table>
+        <p id="skill-empty-msg" class="skill-empty text-muted">No skills yet. Click + Add Skill to begin.</p>
+      </div>
+    </div>
+
+    <!-- ── DIV 6: Inventory ─────────────────────────────────────────────── -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Inventory &amp; Equipment</h2>
+        <div class="flex-gap">
+          <span class="cs-label" style="flex-direction:row;align-items:center;gap:6px;margin:0;">
+            Credits: <span id="inv-credits-display" class="inv-credits">Cr 0</span>
+          </span>
+          <button class="btn btn-sm" onclick="addInventoryRow()">+ Add Item</button>
         </div>
+      </div>
+      <div class="panel-body">
+        <table class="sheet-table" id="inv-table">
+          <thead><tr><th>Item</th><th>Qty</th><th>Mass (kg)</th><th>Notes</th><th></th></tr></thead>
+          <tbody id="inv-body"></tbody>
+        </table>
+        <p id="inv-empty-msg" class="skill-empty text-muted">No items. Click + Add Item.</p>
+        <div class="inv-totals">
+          <span>Total Mass: <strong id="inv-total-mass">0 kg</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DIV 7: Notes ────────────────────────────────────────────────── -->
+    <div class="panel">
+      <div class="panel-header"><h2>Notes</h2></div>
+      <div class="panel-body">
+        <textarea class="cs-input notes-area" id="char-notes-main" rows="6"
+          placeholder="Campaign notes, contacts, ship details, plot hooks…"></textarea>
       </div>
     </div>
 

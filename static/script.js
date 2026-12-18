@@ -283,26 +283,32 @@ const SKILL_GROUPS = {
 };
 
 function renderSkills() {
-  const list = document.getElementById('skill-list');
+  const tbody = document.getElementById('skill-list');
+  const empty = document.getElementById('skill-empty-msg');
   if (charSkills.length === 0) {
-    list.innerHTML = '<p class="skill-empty text-muted">No skills yet. Click + Add Skill to begin.</p>';
+    tbody.innerHTML = '';
+    empty.style.display = '';
     return;
   }
-  list.innerHTML = '';
+  empty.style.display = 'none';
+  tbody.innerHTML = '';
   charSkills.forEach((sk, idx) => {
-    const row = document.createElement('div');
-    row.className = 'skill-row';
-    row.innerHTML = `
-      <span class="skill-row-name">${sk.name}</span>
-      <span class="skill-row-spec">${sk.spec || ''}</span>
-      <div class="skill-rank-ctrl">
-        <button class="skill-rank-btn" onclick="changeRank(${idx}, -1)">−</button>
-        <span class="skill-rank-val">${sk.rank}</span>
-        <button class="skill-rank-btn" onclick="changeRank(${idx}, +1)">+</button>
-      </div>
-      <button class="skill-remove" title="Remove" onclick="removeSkill(${idx})">✕</button>
+    const dm = calcDM(sk.rank);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="skill-row-name">${sk.name}</td>
+      <td class="skill-row-spec">${sk.spec || ''}</td>
+      <td style="text-align:center">
+        <div class="skill-rank-ctrl">
+          <button class="skill-rank-btn" onclick="changeRank(${idx}, -1)">−</button>
+          <span class="skill-rank-val">${sk.rank}</span>
+          <button class="skill-rank-btn" onclick="changeRank(${idx}, +1)">+</button>
+        </div>
+      </td>
+      <td style="text-align:center;font-weight:bold;color:var(--gold)">${fmtDM(dm)}</td>
+      <td><button class="skill-remove" onclick="removeSkill(${idx})">✕</button></td>
     `;
-    list.appendChild(row);
+    tbody.appendChild(tr);
   });
 }
 
@@ -437,4 +443,84 @@ clearSheet = function() {
   _origClear();
   charSkills = [];
   renderSkills();
+};
+
+// ── Inventory ─────────────────────────────────────────────────────────────────
+let charInventory = [];   // [{ name, qty, mass, notes }]
+let charCredits   = 0;
+
+function setCredits(val) {
+  charCredits = val || 0;
+  const el = document.getElementById('inv-credits-display');
+  if (el) el.textContent = 'Cr ' + charCredits.toLocaleString();
+}
+
+function addInventoryRow(name, qty, mass, notes) {
+  charInventory.push({
+    name:  name  || '',
+    qty:   qty   || 1,
+    mass:  mass  || 0,
+    notes: notes || '',
+  });
+  renderInventory();
+}
+
+function removeInventoryRow(idx) {
+  charInventory.splice(idx, 1);
+  renderInventory();
+}
+
+function renderInventory() {
+  const tbody = document.getElementById('inv-body');
+  const empty = document.getElementById('inv-empty-msg');
+  if (charInventory.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = '';
+    document.getElementById('inv-total-mass').textContent = '0 kg';
+    return;
+  }
+  empty.style.display = 'none';
+  tbody.innerHTML = '';
+  let totalMass = 0;
+  charInventory.forEach((item, idx) => {
+    totalMass += (parseFloat(item.mass) || 0) * (parseInt(item.qty) || 1);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input class="sheet-input" value="${item.name}" oninput="charInventory[${idx}].name=this.value" placeholder="Item name"></td>
+      <td><input class="sheet-input sheet-input-sm" type="number" min="1" value="${item.qty}" oninput="charInventory[${idx}].qty=+this.value;renderInventory()"></td>
+      <td><input class="sheet-input sheet-input-sm" type="number" min="0" step="0.1" value="${item.mass}" oninput="charInventory[${idx}].mass=+this.value;renderInventory()"></td>
+      <td><input class="sheet-input" value="${item.notes}" oninput="charInventory[${idx}].notes=this.value" placeholder="—"></td>
+      <td><button class="skill-remove" onclick="removeInventoryRow(${idx})">✕</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('inv-total-mass').textContent = totalMass.toFixed(1) + ' kg';
+}
+
+// ── Patch gatherData / applyData / clearSheet for inventory + notes ───────────
+const _origGather2 = gatherData;
+gatherData = function() {
+  const data = _origGather2();
+  data.inventory = charInventory.map(i => ({ ...i }));
+  data.credits   = charCredits;
+  data.noteMain  = document.getElementById('char-notes-main').value;
+  return data;
+};
+
+const _origApply2 = applyData;
+applyData = function(data) {
+  _origApply2(data);
+  charInventory = (data.inventory || []).map(i => ({ ...i }));
+  renderInventory();
+  setCredits(data.credits || 0);
+  document.getElementById('char-notes-main').value = data.noteMain || '';
+};
+
+const _origClear2 = clearSheet;
+clearSheet = function() {
+  _origClear2();
+  charInventory = [];
+  renderInventory();
+  setCredits(0);
+  document.getElementById('char-notes-main').value = '';
 };
