@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cepheus Engine Character Sheet</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>⚙ Cepheus Engine</h1>
+    <span class="session-info">Character Sheet</span>
+  </header>
+
+  <div class="sheet-wrap">
+
+    <!-- ── DIV 1: Identity & Mundane Stats ─────────────────────────────── -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Character Identity</h2>
+        <div class="flex-gap">
+          <button class="btn btn-sm" onclick="saveJSON()">💾 Save</button>
+          <button class="btn btn-sm" onclick="loadJSON()">📂 Restore</button>
+          <button class="btn btn-sm btn-danger" onclick="clearSheet()">✕ Clear</button>
+          <input type="file" id="file-input" accept=".json" style="display:none" onchange="handleFileLoad(event)">
+        </div>
+      </div>
+      <div class="panel-body">
+
+        <div class="id-grid">
+          <label class="cs-label">
+            Name
+            <input class="cs-input" id="char-name" type="text" placeholder="Character name">
+          </label>
+
+          <label class="cs-label">
+            Race / Species
+            <select class="cs-input" id="char-race">
+              <option value="">— Select —</option>
+              <option>Human</option>
+              <option>Aslan</option>
+              <option>Droyne</option>
+              <option>Hivers</option>
+              <option>K'kree</option>
+              <option>Vargr</option>
+              <option>Zhodani</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label class="cs-label">
+            Age
+            <input class="cs-input cs-input-sm" id="char-age" type="number" min="18" max="99" placeholder="18">
+          </label>
+
+          <label class="cs-label">
+            Gender
+            <input class="cs-input" id="char-gender" type="text" placeholder="—">
+          </label>
+
+          <label class="cs-label">
+            Homeworld
+            <input class="cs-input" id="char-homeworld" type="text" placeholder="—">
+          </label>
+
+          <label class="cs-label">
+            Career
+            <input class="cs-input" id="char-career" type="text" placeholder="e.g. Navy, Scout…">
+          </label>
+
+          <label class="cs-label">
+            Rank / Title
+            <input class="cs-input" id="char-rank" type="text" placeholder="—">
+          </label>
+
+          <label class="cs-label">
+            Terms Served
+            <input class="cs-input cs-input-sm" id="char-terms" type="number" min="0" max="10" placeholder="0">
+          </label>
+
+          <label class="cs-label" style="grid-column: 1 / -1;">
+            Description / Notes
+            <textarea class="cs-input" id="char-notes" rows="2" placeholder="Background, appearance…"></textarea>
+          </label>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── DIV 2: Characteristics ──────────────────────────────────────── -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Characteristics</h2>
+        <div class="flex-gap" style="align-items:center;">
+          <span class="cs-label" style="flex-direction:row;align-items:center;gap:14px;margin:0;">
+            <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+              <input type="radio" name="stat-mode" value="roll" checked onchange="setStatMode('roll')"> Roll 2d6
+            </label>
+            <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+              <input type="radio" name="stat-mode" value="choose" onchange="setStatMode('choose')"> Choose
+            </label>
+          </span>
+          <button class="btn btn-sm" id="roll-all-btn" onclick="rollAllStats()">🎲 Roll All</button>
+        </div>
+      </div>
+      <div class="panel-body">
+
+        <div id="choose-pool" class="choose-pool" style="display:none;">
+          <p class="text-muted" style="margin-bottom:8px;">Assign these values to characteristics (each used once):</p>
+          <div id="pool-values" class="pool-values"></div>
+        </div>
+
+        <div class="stat-grid">
+
+          <div class="stat-block" data-stat="str">
+            <div class="stat-header">
+              <span class="stat-name">Strength</span>
+              <span class="stat-abbr">STR</span>
+            </div>
+            <div class="stat-row">
+              <input class="cs-input stat-val" id="stat-str" type="number" min="1" max="15" placeholder="—" oninput="updateDM('str')">
+              <span class="stat-dm-label">DM</span>
+              <span class="stat-dm" id="dm-str">—</span>
+              <button class="btn btn-sm roll-btn" data-stat="str" onclick="rollStat('str')">🎲</button>
+            </div>
+          </div>
+
+          <div class="stat-block" data-stat="dex">
+            <div class="stat-header">
+              <span class="stat-name">Dexterity</span>
+              <span class="stat-abbr">DEX</span>
+            </div>
+            <div class="stat-row">
+              <input class="cs-input stat-val" id="stat-dex" type="number" min="1" max="15" placeholder="—" oninput="updateDM('dex')">
+              <span class="stat-dm-label">DM</span>
+              <span class="stat-dm" id="dm-dex">—</span>
+              <button class="btn btn-sm roll-btn" data-stat="dex" onclick="rollStat('dex')">🎲</button>
+            </div>
+          </div>
+
+          <div class="stat-block" data-stat="end">
+            <div class="stat-header">
+              <span class="stat-name">Endurance</span>
+              <span class="stat-abbr">END</span>
+            </div>
+            <div class="stat-row">
+              <input class="cs-input stat-val" id="stat-end" type="number" min="1" max="15" placeholder="—" oninput="updateDM('end')">
+              <span class="stat-dm-label">DM</span>
+              <span class="stat-dm" id="dm-end">—</span>
+              <button class="btn btn-sm roll-btn" data-stat="end" onclick="rollStat('end')">🎲</button>
+            </div>
+          </div>
+
+          <div class="stat-block" data-stat="int">
+            <div class="stat-header">
+              <span class="stat-name">Intellect</span>
+              <span class="stat-abbr">INT</span>
+            </div>
+            <div class="stat-row">
+              <input class="cs-input stat-val" id="stat-int" type="number" min="1" max="15" placeholder="—" oninput="updateDM('int')">
+              <span class="stat-dm-label">DM</span>
+              <span class="stat-dm" id="dm-int">—</span>
+              <button class="btn btn-sm roll-btn" data-stat="int" onclick="rollStat('int')">🎲</button>
+            </div>
+          </div>
+
+          <div class="stat-block" data-stat="edu">
+            <div class="stat-header">
+              <span class="stat-name">Education</span>
+              <span class="stat-abbr">EDU</span>
+            </div>
+            <div class="stat-row">
+              <input class="cs-input stat-val" id="stat-edu" type="number" min="1" max="15" placeholder="—" oninput="updateDM('edu')">
+              <span class="stat-dm-label">DM</span>
+              <span class="stat-dm" id="dm-edu">—</span>
+              <button class="btn btn-sm roll-btn" data-stat="edu" onclick="rollStat('edu')">🎲</button>
+            </div>
+          </div>
+
+          <div class="stat-block" data-stat="soc">
+            <div class="stat-header">
+              <span class="stat-name">Social Standing</span>
+              <span class="stat-abbr">SOC</span>
+            </div>
+            <div class="stat-row">
+              <input class="cs-input stat-val" id="stat-soc" type="number" min="1" max="15" placeholder="—" oninput="updateDM('soc')">
+              <span class="stat-dm-label">DM</span>
+              <span class="stat-dm" id="dm-soc">—</span>
+              <button class="btn btn-sm roll-btn" data-stat="soc" onclick="rollStat('soc')">🎲</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="upp-row">
+          <span class="cs-label" style="flex-direction:row;align-items:center;gap:8px;">
+            <span>UPP</span>
+            <span class="upp-display" id="upp-display">— — — — — —</span>
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── DIV 3: Career Wizard ──────────────────────────────────────── -->
+    <div class="panel" id="career-wizard-panel">
+      <div class="panel-header">
+        <h2>Career Generation</h2>
+        <div class="flex-gap">
+          <span id="wiz-career-badge" class="wiz-badge" style="display:none"></span>
+          <button class="btn btn-sm btn-danger" id="wiz-reset-btn" onclick="wizReset()" style="display:none">↺ Restart</button>
+        </div>
+      </div>
+      <div class="panel-body">
+
+        <!-- Step: pick career -->
+        <div id="wiz-step-pick" class="wiz-step">
+          <p class="text-muted" style="margin-bottom:10px;">Choose a career to begin character generation.</p>
+          <div id="wiz-career-list" class="wiz-career-list"></div>
+        </div>
+
+        <!-- Step: qualify -->
+        <div id="wiz-step-qualify" class="wiz-step" style="display:none">
+          <div id="wiz-qualify-content"></div>
+        </div>
+
+        <!-- Step: term -->
+        <div id="wiz-step-term" class="wiz-step" style="display:none">
+          <div id="wiz-term-content"></div>
+        </div>
+
+        <!-- Step: skill pick -->
+        <div id="wiz-step-skill" class="wiz-step" style="display:none">
+          <div id="wiz-skill-content"></div>
+        </div>
+
+        <!-- Step: muster out -->
+        <div id="wiz-step-muster" class="wiz-step" style="display:none">
+          <div id="wiz-muster-content"></div>
+        </div>
+
+        <!-- Step: done -->
+        <div id="wiz-step-done" class="wiz-step" style="display:none">
+          <div id="wiz-done-content"></div>
+        </div>
+
+        <!-- Running log -->
+        <div id="wiz-log" class="wiz-log" style="display:none"></div>
+
+      </div>
+    </div>
+
+    <!-- ── DIV 4: Skills ───────────────────────────────────────────────── -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Skills</h2>
+        <button class="btn btn-sm" onclick="openSkillPicker()">+ Add Skill</button>
+      </div>
+      <div class="panel-body">
+        <div id="skill-list" class="skill-list">
+          <p class="skill-empty text-muted">No skills yet. Click + Add Skill to begin.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end sheet-wrap -->
+
+  <!-- ── Skill Picker Modal ──────────────────────────────────────────────── -->
+  <div id="skill-modal" class="modal-backdrop" style="display:none" onclick="closeSkillPicker(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>Add Skill</span>
+        <button class="modal-close" onclick="closeSkillPicker()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input class="cs-input" id="skill-search" type="text" placeholder="Filter skills…" oninput="filterSkillPicker()">
+        <div id="skill-picker-list" class="skill-picker-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="static/careers.js"></script>
+  <script src="static/script.js"></script>
+  <script src="static/wizard.js"></script>
+</body>
+</html>
